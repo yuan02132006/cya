@@ -44,13 +44,12 @@ h1{text-shadow:0 2px 12px rgba(0,0,0,.5)}
     <div class="card">
     <div class="addwrap">
       <div class="row">
-        <input type="text" id="txt" placeholder="輸入作業,例如:數學習作 p.32" autocomplete="off">
+        <input type="text" id="txt" autocomplete="off">
       </div>
       <div class="row">
         <input type="date" id="date">
         <input type="time" id="time" aria-label="時間(可不填)">
       </div>
-      <div class="hint">日期預設今天,可自行調整;時間可以不填。</div>
       <button id="add" type="button">新增</button>
     </div>
   </div>
@@ -83,7 +82,7 @@ function render(){
   sec("⚠️ 已逾期",groups.late,"late");
   sec("今天",groups.today);
   Object.keys(groups.future).sort().forEach(function(d){sec((d===tm?"明天 ":"")+label(d),groups.future[d])});
-  if(!tasks.length)h='<div class="card empty">🎉 沒有未完成的作業!<br>在上面新增明天的作業吧</div>';
+  if(!tasks.length)h='<div class="card empty">🎉 沒有未完成的作業!</div>';
   document.getElementById("list").innerHTML=h;
   document.getElementById("finished").textContent=doneCount?"累計已完成 "+doneCount+" 項 👍":"";
 }
